@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CeylonRays | Luxury Tours Sri Lanka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #C9A962;
+            --deep-teal: #0F4C5C;
+            --sage-green: #5F7161;
+            --cream: #F5F1E8;
+            --charcoal: #1A1A1A;
+            --white: #FFFFFF;
+            --gradient-hero: linear-gradient(135deg, rgba(15,76,92,0.9) 0%, rgba(95,113,97,0.8) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: var(--white);
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        .loader-line {
+            width: 100px;
+            height: 2px;
+            background: var(--primary-gold);
+            margin: 0 auto;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes loading {
+            0% { width: 0; opacity: 0; }
+            50% { width: 100px; opacity: 1; }
+            100% { width: 0; opacity: 0; }
+        }
+
+        /* WhatsApp Button */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            transition: all 0.4s ease;
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 30px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+        }
+
+        header.scrolled .logo {
+            color: var(--deep-teal);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        header.scrolled nav ul li a {
+            color: var(--charcoal);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background: var(--gradient-hero), url('https://images.unsplash.com/photo-1588258525935-a5a23e4ccb66?q=80&w=2000&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            color: var(--white);
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 40px rgba(0,0,0,0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: var(--primary-gold);
+            color: var(--charcoal);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(201, 169, 98, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201, 169, 98, 0.4);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-teal);
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            font-weight: 600;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-gold);
+            margin: 20px auto;
+        }
+
+        /* Destinations */
+        #destinations {
+            background: var(--white);
+            position: relative;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .destination-card:hover .destination-overlay {
+            transform: translateY(0);
+        }
+
+        .destination-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .destination-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease 0.1s;
+        }
+
+        .destination-card:hover .destination-overlay p {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Tours Section */
+        #tours {
+            background: linear-gradient(to bottom, var(--cream), #e8e4db);
+        }
+
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .tour-package {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .tour-package:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .tour-header {
+            background: var(--deep-teal);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tour-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201,169,98,0.2) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .tour-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tour-content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--charcoal);
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tour-features {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .tour-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .tour-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--sage-green);
+            font-weight: bold;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-gold);
+            color: var(--charcoal);
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .book-btn:hover {
+            background: var(--deep-teal);
+            color: white;
+        }
+
+        /* Gallery */
+        #gallery {
+            background: var(--charcoal);
+            color: white;
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        #gallery h2 {
+            color: white;
+        }
+
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 2;
+        }
+
+        .slide-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .gallery-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 3;
+        }
+
+        .gallery-nav button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .gallery-nav button.active {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--white);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            padding: 40px 20px;
+            border: 2px solid var(--primary-gold);
+            border-radius: 8px;
+            transition: all 0.4s;
+        }
+
+        .stat-item:hover {
+            background: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--deep-teal);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.4s;
+        }
+
+        .stat-item:hover .stat-number {
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            transition: color 0.4s;
+        }
+
+        .stat-item:hover .stat-label {
+            color: white;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: linear-gradient(135deg, var(--deep-teal) 0%, var(--sage-green) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        #contact h2 {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            list-style: none;
+        }
+
+        .contact-details li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary-gold);
+            color: var(--charcoal);
+            border: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            border-radius: 4px;
+        }
+
+        .submit-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.4s;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close:hover {
+            color: var(--charcoal);
+            background: #f0f0f0;
+        }
+
+        .modal-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--deep-teal);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .modal-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .modal-form input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-radius: 6px;
+        }
+
+        .modal-form input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+        }
+
+        /* Back to Top */
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--deep-teal);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #topBtn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #topBtn:hover {
+            background: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+                color: white;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+            
+            header.scrolled .mobile-menu {
+                color: var(--charcoal);
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 60px 20px;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .destinations-grid,
+            .tours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-slider {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">CeylonRays</div>
+            <div class="loader-line"></div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/94700000000?text=Hello%20CeylonRays,%20I%20would%20like%20to%20book%20a%20tour." class="whatsapp" target="_blank" aria-label="Contact on WhatsApp">💬</a>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <nav>
+            <a href="#" class="logo">CeylonRays</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#tours">Tours</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" style="display: none;">☰</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Discover Paradise with CeylonRays</h1>
+            <p>Luxury Travel Experiences in Sri Lanka</p>
+            <button class="cta-button" onclick="scrollToSection('tours')">Explore Tours</button>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations">
+        <h2>Top Destinations</h2>
+        <div class="destinations-grid">
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1588258525935-a5a23e4ccb66?q=80&w=800&auto=format&fit=crop" alt="Sigiriya">
+                <div class="destination-overlay">
+                    <h3>Sigiriya</h3>
+                    <p>Ancient fortress and palace ruins atop a massive rock column</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1566296314736-6eaac1c0bda5?q=80&w=800&auto=format&fit=crop" alt="Ella">
+                <div class="destination-overlay">
+                    <h3>Ella</h3>
+                    <p>Lush hill country with iconic Nine Arch Bridge</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?q=80&w=800&auto=format&fit=crop" alt="Kandy">
+                <div class="destination-overlay">
+                    <h3>Kandy</h3>
+                    <p>Sacred Temple of the Tooth and cultural heartland</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1586864387789-628af9feed72?q=80&w=800&auto=format&fit=crop" alt="Galle">
+                <div class="destination-overlay">
+                    <h3>Galle</h3>
+                    <p>Colonial fort and charming coastal heritage</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1540206395-688085723adb?q=80&w=800&auto=format&fit=crop" alt="Mirissa">
+                <div class="destination-overlay">
+                    <h3>Mirissa</h3>
+                    <p>Golden beaches and whale watching paradise</p>
+                </div>
+            </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1589793907316-dadbc51c65bb?q=80&w=800&auto=format&fit=crop" alt="Nuwara Eliya">
+                <div class="destination-overlay">
+                    <h3>Nuwara Eliya</h3>
+                    <p>Tea plantations and Little England charm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours -->
+    <section id="tours">
+        <h2>Premium Tour Packages</h2>
+        <div class="tours-grid">
+            <div class="tour-package">
+                <div class="tour-header">
+                    <h3>3-Day Cultural Escape</h3>
+                </div>
+                <div class="tour-content">
+                    <div class="price">$350<span> per person</span></div>
+                    <ul class="tour-features">
+                        <li>Private luxury vehicle</li>
+                        <li>Boutique hotel accommodation</li>
+                        <li>Expert local guide</li>
+                        <li>All entrance fees included</li>
+                        <li>Traditional Sri Lankan meals</li>
+                    </ul>
+                    <button class="book-btn" onclick="openModal('3-Day Cultural Escape')">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-package" style="transform: scale(1.05);">
+                <div class="tour-header" style="background: var(--primary-gold);">
+                    <h3 style="color: var(--charcoal);">5-Day Hill Country Adventure</h3>
+                    <div style="position: absolute; top: 20px; right: 20px; background: var(--deep-teal); color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; z-index: 1;">POPULAR</div>
+                </div>
+                <div class="tour-content">
+                    <div class="price">$650<span> per person</span></div>
+                    <ul class="tour-features">
+                        <li>Scenic train journey included</li>
+                        <li>Tea plantation visits</li>
+                        <li>Wildlife safari experience</li>
+                        <li>Luxury eco-lodge stays</li>
+                        <li>Gourmet dining experiences</li>
+                    </ul>
+                    <button class="book-btn" onclick="openModal('5-Day Hill Country Adventure')">Book Now</button>
+                </div>
+            </div>
+            
+            <div class="tour-package">
+                <div class="tour-header">
+                    <h3>7-Day Beach & Wildlife Tour</h3>
+                </div>
+                <div class="tour-content">
+                    <div class="price">$1200<span> per person</span></div>
+                    <ul class="tour-features">
+                        <li>Yala National Park safaris</li>
+                        <li>Luxury beach resorts</li>
+                        <li>Whale watching excursion</li>
+                        <li>All-inclusive meals & drinks</li>
+                        <li>24/7 concierge support</li>
+                    </ul>
+                    <button class="book-btn" onclick="openModal('7-Day Beach & Wildlife Tour')">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2>Travel Moments</h2>
+        <div class="gallery-slider">
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1588258525935-a5a23e4ccb66?q=80&w=1600&auto=format&fit=crop');">
+                <div class="slide-content">
+                    <h3>Sunrise at Sigiriya</h3>
+                    <p>Witness ancient history meet natural beauty</p>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1540206395-688085723adb?q=80&w=1600&auto=format&fit=crop');">
+                <div class="slide-content">
+                    <h3>Coastal Serenity</h3>
+                    <p>Pristine beaches of Sri Lanka's south coast</p>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1589793907316-dadbc51c65bb?q=80&w=1600&auto=format&fit=crop');">
+                <div class="slide-content">
+                    <h3>Tea Country</h3>
+                    <p>Endless green hills of Ceylon tea plantations</p>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1566296314736-6eaac1c0bda5?q=80&w=1600&auto=format&fit=crop');">
+                <div class="slide-content">
+                    <h3>Mountain Railways</h3>
+                    <p>Scenic train rides through the highlands</p>
+                </div>
+            </div>
+            <div class="gallery-nav">
+                <button class="active" onclick="goToSlide(0)"></button>
+                <button onclick="goToSlide(1)"></button>
+                <button onclick="goToSlide(2)"></button>
+                <button onclick="goToSlide(3)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>About CeylonRays</h2>
+        <p class="about-content">
+            With over a decade of curating exceptional journeys across the Pearl of the Indian Ocean, 
+            CeylonRays combines deep local expertise with world-class hospitality standards. 
+            We don't just plan trips—we craft transformative experiences that connect you with 
+            the soul of Sri Lanka.
+        </p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">10+</span>
+                <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Concierge Support</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Local Expertise</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <h2>Begin Your Journey</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's Create Your Perfect Itinerary</h3>
+                <p>Every journey with CeylonRays is uniquely crafted. Share your vision with us, 
+                and our travel designers will create a bespoke experience tailored to your desires.</p>
+                <ul class="contact-details">
+                    <li>📍 Colombo, Sri Lanka</li>
+                    <li>📞 +94 70 000 0000</li>
+                    <li>✉️ hello@ceylonrays.com</li>
+                    <li>🕐 Available 24/7</li>
+                </ul>
+            </div>
+            <form class="contact-form" onsubmit="return validateForm(event)">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Tell us about your dream trip..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Book Your Tour</h3>
+            <form class="modal-form" onsubmit="return bookSuccess(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Phone Number" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" placeholder="Preferred Date" required onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'">
+                </div>
+                <div class="form-group">
+                    <input type="number" placeholder="Number of Guests" min="1" max="20" required>
+                </div>
+                <button type="submit" class="submit-btn" style="background: var(--deep-teal); color: white;">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Back To Top -->
+    <button onclick="topFunction()" id="topBtn">↑</button>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Back to top button
+            const topBtn = document.getElementById('topBtn');
+            if (window.scrollY > 500) {
+                topBtn.classList.add('visible');
+            } else {
+                topBtn.classList.remove('visible');
+            }
+        });
+
+        // Smooth scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Gallery Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const navButtons = document.querySelectorAll('.gallery-nav button');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            navButtons[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            navButtons[currentSlide].classList.add('active');
+        }
+
+        // Auto-advance gallery
+        setInterval(() => {
+            const next = (currentSlide + 1) % slides.length;
+            goToSlide(next);
+        }, 5000);
+
+        // Modal functions
+        function openModal(tourName) {
+            const modal = document.getElementById('bookingModal');
+            const title = document.getElementById('modalTitle');
+            if (tourName) {
+                title.textContent = `Book: ${tourName}`;
+            } else {
+                title.textContent = 'Book Your Tour';
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('bookingModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('bookingModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeModal();
+            }
+        });
+
+        // Form validations
+        function validateForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (name.length < 2) {
+                alert('Please enter a valid name');
+                return false;
+            }
+            
+            // Email regex
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return false;
+            }
+            
+            // Success animation
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'Message Sent!';
+            btn.style.background = 'var(--sage-green)';
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+            
+            return false;
+        }
+
+        function bookSuccess(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.submit-btn');
+            btn.textContent = 'Booking Confirmed!';
+            btn.style.background = '#4CAF50';
+            
+            setTimeout(() => {
+                closeModal();
+                btn.textContent = 'Confirm Booking';
+                btn.style.background = '';
+                e.target.reset();
+            }, 2000);
+            
+            return false;
+        }
+
+        // Back to top
+        function topFunction() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.destination-card, .tour-package, .stat-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

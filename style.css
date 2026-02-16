@@ -1,0 +1,141 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+body { scroll-behavior:smooth; }
+
+#preloader {
+position:fixed;
+width:100%;
+height:100%;
+background:#0077b6;
+z-index:9999;
+}
+
+header {
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.7);
+padding:10px 50px;
+z-index:1000;
+}
+
+nav {
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav ul {
+display:flex;
+list-style:none;
+}
+
+nav ul li a {
+color:white;
+text-decoration:none;
+margin:0 15px;
+}
+
+.logo { height:60px; }
+
+#home {
+height:100vh;
+background:url('https://source.unsplash.com/1600x900/?sri-lanka,beach') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+}
+
+.hero-content h1 { font-size:50px; }
+.hero-content button {
+padding:10px 25px;
+background:#f77f00;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+section {
+padding:100px 50px;
+text-align:center;
+}
+
+.grid {
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card, .package {
+background:#f1f1f1;
+padding:40px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover, .package:hover {
+transform:scale(1.05);
+}
+
+.slider img {
+width:100%;
+border-radius:10px;
+}
+
+form input, form textarea {
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+form button {
+padding:10px 20px;
+background:#2d6a4f;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+footer {
+background:#0077b6;
+color:white;
+padding:20px;
+}
+
+.whatsapp {
+position:fixed;
+bottom:20px;
+right:20px;
+font-size:30px;
+text-decoration:none;
+}
+
+.modal {
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content {
+background:white;
+padding:30px;
+border-radius:10px;
+}
+
+.close {
+float:right;
+cursor:pointer;
+}
+
+#topBtn {
+position:fixed;
+bottom:20px;
+left:20px;
+display:none;
+padding:10px;
+}
